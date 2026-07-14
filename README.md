@@ -1,5 +1,7 @@
 # Multimodal ED Deterioration Prediction
 
+Live portfolio site: https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/
+
 Portfolio-grade machine learning project for predicting emergency department deterioration from
 early clinical data and ECG waveforms. The target real dataset is
 [MIMIC-IV-Ext-MDS-ED](https://physionet.org/content/multimodal-emergency-benchmark/1.0.0/),
