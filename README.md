@@ -2,6 +2,8 @@
 
 Live portfolio site: https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/
 
+Streamlit app entrypoint for deployment: `app/streamlit_app.py`
+
 Portfolio-grade machine learning project for predicting emergency department deterioration from
 early clinical data and ECG waveforms. The target real dataset is
 [MIMIC-IV-Ext-MDS-ED](https://physionet.org/content/multimodal-emergency-benchmark/1.0.0/),
@@ -75,6 +77,19 @@ python -m mdsed.report --advanced-dir artifacts/advanced_smoke/evaluation_test -
 
 The smoke run is not clinically meaningful. It exists to verify the entire pipeline before using
 credentialed PhysioNet data.
+
+## Deploy the Dashboard
+
+The repository is ready for Streamlit Community Cloud:
+
+- Repository: `mysunatislam/multimodal-ed-deterioration-intelligence`
+- Branch: `main`
+- Main file path: `app/streamlit_app.py`
+
+The hosted app uses tracked synthetic demo artifacts in `demo_artifacts/advanced_smoke`, so the
+dashboard opens with validation, calibration, decision-curve, and explainability views already
+populated. GitHub Pages hosts the static portfolio page; Streamlit Community Cloud is required for
+the live Python dashboard.
 
 ## Real Data Setup
 

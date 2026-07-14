@@ -1497,12 +1497,14 @@ def sidebar_paths() -> tuple[dict[str, Path], str, int, str, Any]:
     run_source = st.sidebar.selectbox(
         "Run source",
         ["Validated advanced demo", "Custom artifact paths"],
-        help="Use the validated demo outputs or point the dashboard at another completed run.",
+        help="Use the tracked synthetic demo outputs or point the dashboard at another completed local run.",
     )
+    demo_artifact_dir = Path("demo_artifacts/advanced_smoke/evaluation_test")
+    local_artifact_dir = Path("artifacts/advanced_smoke/evaluation_test")
     default_artifact = (
-        "artifacts/advanced_smoke/evaluation_test"
+        str(demo_artifact_dir if demo_artifact_dir.exists() else local_artifact_dir)
         if run_source == "Validated advanced demo"
-        else "artifacts/advanced_smoke/evaluation_test"
+        else str(local_artifact_dir)
     )
     with st.sidebar.expander("Artifact sources", expanded=False):
         artifact_dir = Path(

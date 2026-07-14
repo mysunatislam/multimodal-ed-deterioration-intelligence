@@ -1,0 +1,16 @@
+{
+  "bins": 10,
+  "method": "auto",
+  "specificities": [
+    0.9,
+    0.95
+  ],
+  "test_macro_calibrated_brier": 0.12098231537056939,
+  "test_macro_calibrated_ece": 0.10390452988565328,
+  "test_macro_raw_brier": 0.11035543361671546,
+  "test_macro_raw_ece": 0.038008875325690826,
+  "validation_macro_calibrated_brier": 0.10166165514727697,
+  "validation_macro_calibrated_ece": 0.004728985561219659,
+  "validation_macro_raw_brier": 0.13466505156959913,
+  "validation_macro_raw_ece": 0.05755736976430434
+}

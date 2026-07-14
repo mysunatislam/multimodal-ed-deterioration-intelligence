@@ -1,0 +1,458 @@
+{
+  "dataset": {
+    "columns": 39,
+    "csv_path": "data/smoke/mds_ed.csv",
+    "duplicate_rows": 0,
+    "rows": 512
+  },
+  "ecg": {
+    "ecg_path_column": "ecg_path",
+    "ecg_root": "data\\smoke",
+    "existing_paths": 20,
+    "loaded_arrays": 20,
+    "memmap_path": null,
+    "sampled_paths": 20,
+    "shape_examples": [
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ],
+      [
+        500,
+        12
+      ]
+    ],
+    "use_ecg": true
+  },
+  "features": {
+    "by_prefix": {
+      "biometrics": 3,
+      "demographics": 7,
+      "labvalues": 6,
+      "vitals": 6
+    },
+    "feature_count": 22,
+    "features": [
+      {
+        "feature": "demographics_age",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "demographics_gender",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "demographics_ethnicity_asian",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "demographics_ethnicity_black/african",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "demographics_ethnicity_hispanic/latino",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "demographics_ethnicity_other",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "demographics_ethnicity_white",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 2
+      },
+      {
+        "feature": "biometrics_bmi",
+        "missing_rate": 0.0625,
+        "numeric_non_null": 480,
+        "unique_values": 480
+      },
+      {
+        "feature": "biometrics_weight",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "biometrics_height",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "vitals_heartrate_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "vitals_heartrate_max",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "vitals_o2sat_min",
+        "missing_rate": 0.080078125,
+        "numeric_non_null": 471,
+        "unique_values": 471
+      },
+      {
+        "feature": "vitals_sbp_min",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "vitals_resprate_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "vitals_acuity",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 5
+      },
+      {
+        "feature": "labvalues_lactate_mean",
+        "missing_rate": 0.0703125,
+        "numeric_non_null": 476,
+        "unique_values": 476
+      },
+      {
+        "feature": "labvalues_creatinine_mean",
+        "missing_rate": 0.091796875,
+        "numeric_non_null": 465,
+        "unique_values": 465
+      },
+      {
+        "feature": "labvalues_troponin_t_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "labvalues_white_blood_cells_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 508
+      },
+      {
+        "feature": "labvalues_hemoglobin_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      },
+      {
+        "feature": "labvalues_potassium_mean",
+        "missing_rate": 0.0,
+        "numeric_non_null": 512,
+        "unique_values": 512
+      }
+    ],
+    "high_missing_count": 0,
+    "low_variance_count": 0
+  },
+  "issues": [],
+  "splits": {
+    "test": {
+      "configured_folds": [
+        19
+      ],
+      "observed_folds": [
+        19
+      ],
+      "rows": 25
+    },
+    "train": {
+      "configured_folds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "observed_folds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "rows": 462
+    },
+    "val": {
+      "configured_folds": [
+        18
+      ],
+      "observed_folds": [
+        18
+      ],
+      "rows": 25
+    }
+  },
+  "status": "pass",
+  "targets": {
+    "missing_expected": [],
+    "target_count": 15,
+    "targets": [
+      {
+        "missing_rate": 0.033203125,
+        "missing_rows": 17,
+        "negatives": 371,
+        "positives": 124,
+        "prevalence": 0.2505050505050505,
+        "target": "severe_hypoxemia",
+        "valid_rows": 495
+      },
+      {
+        "missing_rate": 0.025390625,
+        "missing_rows": 13,
+        "negatives": 484,
+        "positives": 15,
+        "prevalence": 0.03006012024048096,
+        "target": "ecmo",
+        "valid_rows": 499
+      },
+      {
+        "missing_rate": 0.03515625,
+        "missing_rows": 18,
+        "negatives": 406,
+        "positives": 88,
+        "prevalence": 0.17813765182186234,
+        "target": "vasopressors",
+        "valid_rows": 494
+      },
+      {
+        "missing_rate": 0.029296875,
+        "missing_rows": 15,
+        "negatives": 444,
+        "positives": 53,
+        "prevalence": 0.10663983903420524,
+        "target": "inotropes",
+        "valid_rows": 497
+      },
+      {
+        "missing_rate": 0.04296875,
+        "missing_rows": 22,
+        "negatives": 416,
+        "positives": 74,
+        "prevalence": 0.1510204081632653,
+        "target": "mechanical_ventilation",
+        "valid_rows": 490
+      },
+      {
+        "missing_rate": 0.021484375,
+        "missing_rows": 11,
+        "negatives": 462,
+        "positives": 39,
+        "prevalence": 0.07784431137724551,
+        "target": "cardiac_arrest",
+        "valid_rows": 501
+      },
+      {
+        "missing_rate": 0.033203125,
+        "missing_rows": 17,
+        "negatives": 423,
+        "positives": 72,
+        "prevalence": 0.14545454545454545,
+        "target": "icu_24h",
+        "valid_rows": 495
+      },
+      {
+        "missing_rate": 0.021484375,
+        "missing_rows": 11,
+        "negatives": 393,
+        "positives": 108,
+        "prevalence": 0.2155688622754491,
+        "target": "icu_stay",
+        "valid_rows": 501
+      },
+      {
+        "missing_rate": 0.015625,
+        "missing_rows": 8,
+        "negatives": 470,
+        "positives": 34,
+        "prevalence": 0.06746031746031746,
+        "target": "mortality_1d",
+        "valid_rows": 504
+      },
+      {
+        "missing_rate": 0.03125,
+        "missing_rows": 16,
+        "negatives": 440,
+        "positives": 56,
+        "prevalence": 0.11290322580645161,
+        "target": "mortality_7d",
+        "valid_rows": 496
+      },
+      {
+        "missing_rate": 0.02734375,
+        "missing_rows": 14,
+        "negatives": 423,
+        "positives": 75,
+        "prevalence": 0.15060240963855423,
+        "target": "mortality_28d",
+        "valid_rows": 498
+      },
+      {
+        "missing_rate": 0.03125,
+        "missing_rows": 16,
+        "negatives": 403,
+        "positives": 93,
+        "prevalence": 0.1875,
+        "target": "mortality_90d",
+        "valid_rows": 496
+      },
+      {
+        "missing_rate": 0.01953125,
+        "missing_rows": 10,
+        "negatives": 404,
+        "positives": 98,
+        "prevalence": 0.1952191235059761,
+        "target": "mortality_180d",
+        "valid_rows": 502
+      },
+      {
+        "missing_rate": 0.03125,
+        "missing_rows": 16,
+        "negatives": 389,
+        "positives": 107,
+        "prevalence": 0.2157258064516129,
+        "target": "mortality_365d",
+        "valid_rows": 496
+      },
+      {
+        "missing_rate": 0.0234375,
+        "missing_rows": 12,
+        "negatives": 434,
+        "positives": 66,
+        "prevalence": 0.132,
+        "target": "mortality_stay",
+        "valid_rows": 500
+      }
+    ]
+  },
+  "time_windows": {
+    "available": false,
+    "columns": {
+      "ecg_time": null,
+      "intime": null,
+      "ninety_min": null
+    }
+  }
+}
