@@ -1,8 +1,6 @@
 # Multimodal ED Deterioration Prediction
 
-Live portfolio site: https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/
-
-Open live dashboard: https://2607033f49e62c61-103-138-120-37.serveousercontent.com/
+Live interactive dashboard: https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/
 
 Streamlit app entrypoint for deployment: `app/streamlit_app.py`
 
@@ -82,18 +80,22 @@ credentialed PhysioNet data.
 
 ## Deploy the Dashboard
 
-The repository is ready for Streamlit Community Cloud:
+The public command center is deployed automatically to GitHub Pages:
 
-- Repository: `mysunatislam/multimodal-ed-deterioration-intelligence`
-- Branch: `main`
-- Main file path: `app/streamlit_app.py`
-- Current live preview: `https://2607033f49e62c61-103-138-120-37.serveousercontent.com/`
+- Live dashboard: `https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/`
+- Deployment workflow: `.github/workflows/pages.yml`
+- Browser dashboard source: `github-pages/`
+- Python Streamlit source: `app/streamlit_app.py`
 
-The hosted app uses tracked synthetic demo artifacts in `demo_artifacts/advanced_smoke`, so the
-dashboard opens with validation, calibration, decision-curve, and explainability views already
-populated. The current live preview is served through a temporary tunnel for immediate review.
-GitHub Pages hosts the static portfolio page; Streamlit Community Cloud is the recommended
-permanent host for the live Python dashboard.
+The GitHub Pages dashboard mirrors the local command center and reads the same tracked synthetic
+validation outputs from `demo_artifacts/advanced_smoke`. It includes the complete presentation
+layer: theme modes, responsive navigation, validation charts, patient-level risk exploration,
+calibration, threshold analysis, decision curves, and multimodal explanations. Every push to
+`main` rebuilds and deploys it through GitHub Actions.
+
+The Python Streamlit implementation remains available for local execution and can also be deployed
+to Streamlit Community Cloud with repository `mysunatislam/multimodal-ed-deterioration-intelligence`,
+branch `main`, and main file `app/streamlit_app.py`.
 
 ## Real Data Setup
 
