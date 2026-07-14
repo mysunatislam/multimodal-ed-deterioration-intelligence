@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Data and model artifacts. Keep credentialed healthcare data out of Git.
+data/raw/
+data/processed/
+data/smoke/
+artifacts/
+reports/
+mlruns/
+
+# Local notebooks and environment files.
+.env
+.ipynb_checkpoints/
+
