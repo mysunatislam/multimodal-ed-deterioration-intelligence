@@ -429,6 +429,50 @@
       transition: transform 160ms ease, box-shadow 160ms ease;
     }
 
+    .live-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+      border-color: color-mix(in srgb, var(--teal) 32%, var(--line));
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--teal) 10%, transparent), transparent 44%),
+        var(--panel);
+    }
+
+    .live-panel h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .live-panel p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .live-status::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 38%, transparent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
     label {
       display: block;
       color: var(--muted);
@@ -571,6 +615,7 @@
       .interactive,
       .metrics,
       .workflow,
+      .live-panel,
       .impact {
         grid-template-columns: 1fr;
       }
@@ -610,8 +655,9 @@
       </a>
       <nav class="nav-actions" aria-label="Primary navigation">
         <button class="toggle" id="themeToggle" type="button">Dark mode</button>
+        <a class="button primary" href="https://2607033f49e62c61-103-138-120-37.serveousercontent.com/" target="_blank" rel="noreferrer">Open live dashboard</a>
         <a class="button" href="https://github.com/mysunatislam/multimodal-ed-deterioration-intelligence">Repository</a>
-        <a class="button primary" href="#run">Run locally</a>
+        <a class="button" href="#run">Run locally</a>
       </nav>
     </div>
   </header>
@@ -626,7 +672,8 @@
           ECG waveforms, calibration, decision curves, and explainability.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="https://github.com/mysunatislam/multimodal-ed-deterioration-intelligence">View GitHub repo</a>
+          <a class="button primary" href="https://2607033f49e62c61-103-138-120-37.serveousercontent.com/" target="_blank" rel="noreferrer">Open live dashboard</a>
+          <a class="button" href="https://github.com/mysunatislam/multimodal-ed-deterioration-intelligence">View GitHub repo</a>
           <a class="button" href="#validation">Explore validation</a>
         </div>
         <div class="chips">
@@ -678,7 +725,7 @@
         <div>
           <div class="kicker">Dynamic Impact Lens</div>
           <h2>Move the review threshold and watch workload change.</h2>
-          <p>This static GitHub Pages site mirrors the portfolio story. The full Streamlit app in the repo runs the complete interactive dashboard locally.</p>
+          <p>This static GitHub Pages site mirrors the portfolio story. The live Streamlit preview opens the complete interactive dashboard with validation artifacts loaded.</p>
         </div>
       </div>
       <div class="interactive">
@@ -724,9 +771,17 @@
       <div class="section-head">
         <div>
           <div class="kicker">Run the Working Dashboard</div>
-          <h2>Launch the Streamlit command center locally.</h2>
-          <p>GitHub Pages hosts this portfolio site. The full Python dashboard runs from the repository with Streamlit.</p>
+          <h2>Open the live command center or launch it locally.</h2>
+          <p>GitHub Pages hosts this portfolio site. The full Python dashboard runs in Streamlit and is available through the current live preview link.</p>
         </div>
+      </div>
+      <div class="panel live-panel">
+        <div>
+          <div class="live-status">Live preview active</div>
+          <h3>Interactive Streamlit dashboard</h3>
+          <p>Explore patient risk, calibration, decision curves, artifact integrity, and explainability views with the tracked validated demo outputs loaded.</p>
+        </div>
+        <a class="button primary" href="https://2607033f49e62c61-103-138-120-37.serveousercontent.com/" target="_blank" rel="noreferrer">Open live dashboard</a>
       </div>
       <div class="panel">
         <pre><code>git clone https://github.com/mysunatislam/multimodal-ed-deterioration-intelligence.git

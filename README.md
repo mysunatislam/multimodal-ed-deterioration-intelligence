@@ -2,6 +2,8 @@
 
 Live portfolio site: https://mysunatislam.github.io/multimodal-ed-deterioration-intelligence/
 
+Open live dashboard: https://2607033f49e62c61-103-138-120-37.serveousercontent.com/
+
 Streamlit app entrypoint for deployment: `app/streamlit_app.py`
 
 Portfolio-grade machine learning project for predicting emergency department deterioration from
@@ -85,11 +87,13 @@ The repository is ready for Streamlit Community Cloud:
 - Repository: `mysunatislam/multimodal-ed-deterioration-intelligence`
 - Branch: `main`
 - Main file path: `app/streamlit_app.py`
+- Current live preview: `https://2607033f49e62c61-103-138-120-37.serveousercontent.com/`
 
 The hosted app uses tracked synthetic demo artifacts in `demo_artifacts/advanced_smoke`, so the
 dashboard opens with validation, calibration, decision-curve, and explainability views already
-populated. GitHub Pages hosts the static portfolio page; Streamlit Community Cloud is required for
-the live Python dashboard.
+populated. The current live preview is served through a temporary tunnel for immediate review.
+GitHub Pages hosts the static portfolio page; Streamlit Community Cloud is the recommended
+permanent host for the live Python dashboard.
 
 ## Real Data Setup
 
