@@ -41,13 +41,11 @@ def system_theme() -> str:
 def resolve_theme(choice: str | None) -> str:
     if choice == "Dark":
         return "Dark"
-    if choice == "Light":
-        return "Light"
-    return system_theme()
+    return "Light"
 
 
 def current_theme() -> str:
-    return resolve_theme(str(st.session_state.get("visual_theme_choice", "System")))
+    return resolve_theme(str(st.session_state.get("visual_theme_choice", "Light")))
 
 
 def current_motion() -> str:
@@ -1232,7 +1230,9 @@ def safe_text(value: Any) -> str:
 def init_visual_state() -> None:
     if "visual_theme_choice" not in st.session_state:
         legacy_theme = st.session_state.get("visual_theme")
-        st.session_state.visual_theme_choice = legacy_theme if legacy_theme in {"Light", "Dark"} else "System"
+        st.session_state.visual_theme_choice = legacy_theme if legacy_theme in {"Light", "Dark"} else "Light"
+    if st.session_state.visual_theme_choice not in {"Light", "Dark"}:
+        st.session_state.visual_theme_choice = "Light"
     if "motion_mode" not in st.session_state:
         st.session_state.motion_mode = "Immersive"
 
@@ -2127,10 +2127,19 @@ def render_explainability(explain_dir: Path) -> None:
 
 
 init_visual_state()
-visual_theme = current_theme()
-motion_mode = current_motion()
+visual_theme = st.sidebar.segmented_control(
+    "Visual theme",
+    ["Light", "Dark"],
+    key="visual_theme_choice",
+    help="Light forces a bright canvas; Dark forces a dark command-center canvas.",
+)
+motion_mode = st.sidebar.segmented_control(
+    "Motion",
+    ["Calm", "Immersive"],
+    key="motion_mode",
+    help="Controls glow intensity and animation timing.",
+)
 inject_css(visual_theme, motion_mode)
-render_visual_command_bar(visual_theme)
 paths, impact_lens, alert_threshold, workflow_focus, sidebar_insights_slot = sidebar_paths()
 
 metrics_path = paths["artifact"] / "metrics_summary.json"
