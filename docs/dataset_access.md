@@ -35,3 +35,12 @@ python -m mdsed.preflight --config configs/real_mdsed.yaml --strict
 
 The preflight report checks file presence, split sizes, target validity, tabular feature missingness,
 ECG backing files or memmap availability, and ECG timing windows when timestamp columns are present.
+
+## Citation Requirements
+
+When publishing results from credentialed MDS-ED data, cite the target benchmark plus its parent
+resources: MIMIC-IV-Ext-MDS-ED, the MDS-ED benchmark paper, MIMIC-IV, MIMIC-IV-ED, MIMIC-IV-ECG,
+the MIMIC-IV Scientific Data paper, and the standard PhysioNet citation.
+
+Readable citations are maintained in [`references.md`](references.md). BibTeX entries are maintained
+in [`references.bib`](references.bib).

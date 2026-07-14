@@ -1170,6 +1170,157 @@ a {
   font-weight: 800;
 }
 
+.citation-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.citation-panel::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--green), var(--amber));
+  content: "";
+}
+
+.citation-actions,
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.citation-actions a {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 850;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.citation-actions a:hover {
+  border-color: color-mix(in srgb, var(--teal) 35%, var(--line));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--teal) 14%, transparent);
+  transform: translateY(-1px);
+}
+
+.citation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.citation-card {
+  position: relative;
+  display: grid;
+  min-height: 150px;
+  align-content: start;
+  gap: 7px;
+  overflow: hidden;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.citation-card::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--teal) 62%, transparent);
+  content: "";
+  transform: scaleX(.26);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.citation-card:hover {
+  border-color: color-mix(in srgb, var(--teal) 35%, var(--line));
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.citation-card:hover::after {
+  transform: scaleX(1);
+}
+
+.citation-card span,
+.citation-card strong,
+.citation-card small,
+.citation-card b {
+  display: block;
+}
+
+.citation-card span {
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.citation-card strong {
+  color: var(--text-strong);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.citation-card small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.citation-card b {
+  margin-top: auto;
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.citation-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--green) 24%, var(--line));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--green) 6%, var(--surface));
+}
+
+.citation-note > svg {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+
+.citation-note strong,
+.citation-note span {
+  display: block;
+}
+
+.citation-note strong {
+  color: var(--text-strong);
+  font-size: 10px;
+}
+
+.citation-note span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
 .split-list {
   display: grid;
   gap: 17px;
@@ -1789,6 +1940,7 @@ footer a:hover {
   .content-grid.two { grid-template-columns: 1fr; }
   .metric-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .metric-rail .kpi-card { min-height: 105px; }
+  .citation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .patient-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-heading { align-items: start; flex-direction: column; }
   .section-actions { width: 100%; justify-content: start; }
@@ -1822,6 +1974,8 @@ footer a:hover {
   .methodology-strip { grid-template-columns: 34px minmax(0, 1fr); }
   .insight-band a,
   .methodology-strip a { grid-column: 2; }
+  .citation-grid { grid-template-columns: 1fr; }
+  .citation-actions { width: 100%; flex-wrap: wrap; }
   .select-control { width: 100%; }
   .segmented { width: 100%; overflow-x: auto; }
   .segmented button { flex: 1; }

@@ -114,6 +114,53 @@ type ReliabilityRow = {
 };
 
 const repositoryUrl = "https://github.com/mysunatislam/multimodal-ed-deterioration-intelligence";
+const referencesUrl = `${repositoryUrl}/blob/main/docs/references.md`;
+const bibtexUrl = `${repositoryUrl}/blob/main/docs/references.bib`;
+
+const referenceCards = [
+  {
+    label: "MDS-ED dataset",
+    source: "PhysioNet 2024",
+    doi: "10.13026/p90d-vd84",
+    href: "https://doi.org/10.13026/p90d-vd84",
+    detail: "Official MIMIC-IV-Ext-MDS-ED v1.0.0 benchmark and restricted-data source.",
+  },
+  {
+    label: "MDS-ED paper",
+    source: "arXiv 2024",
+    doi: "arXiv:2407.17856",
+    href: "https://arxiv.org/abs/2407.17856",
+    detail: "Benchmark protocol, 90-minute ED window, diagnosis tasks, and deterioration endpoints.",
+  },
+  {
+    label: "MIMIC-IV",
+    source: "PhysioNet 2024",
+    doi: "10.13026/kpb9-mt58",
+    href: "https://doi.org/10.13026/kpb9-mt58",
+    detail: "Parent EHR resource for hospital, ICU, and emergency-department records.",
+  },
+  {
+    label: "MIMIC-IV-ED",
+    source: "PhysioNet 2023",
+    doi: "10.13026/5ntk-km72",
+    href: "https://doi.org/10.13026/5ntk-km72",
+    detail: "Emergency-department module containing ED stays, triage, vitals, and dispositions.",
+  },
+  {
+    label: "MIMIC-IV-ECG",
+    source: "PhysioNet 2023",
+    doi: "10.13026/4nqg-sb35",
+    href: "https://doi.org/10.13026/4nqg-sb35",
+    detail: "Matched 12-lead diagnostic ECG waveform source for multimodal modeling.",
+  },
+  {
+    label: "PhysioNet",
+    source: "Circulation 2000",
+    doi: "RRID:SCR_007345",
+    href: "https://physionet.org/about/cite/",
+    detail: "Required standard citation for PhysioNet-hosted physiologic signal resources.",
+  },
+];
 
 function parseCsv<T>(source: string): T[] {
   return Papa.parse<T>(source, {
@@ -245,6 +292,40 @@ function EcgTrace() {
       </svg>
       <span className="trace-scan" />
     </div>
+  );
+}
+
+function CitationPanel() {
+  return (
+    <section className="surface citation-panel">
+      <div className="surface-heading">
+        <div>
+          <span className="eyebrow">Source provenance</span>
+          <h3>Dataset and benchmark citations</h3>
+        </div>
+        <div className="citation-actions">
+          <a href={referencesUrl} target="_blank" rel="noreferrer">References <ExternalLink size={13} /></a>
+          <a href={bibtexUrl} target="_blank" rel="noreferrer">BibTeX <ExternalLink size={13} /></a>
+        </div>
+      </div>
+      <div className="citation-grid">
+        {referenceCards.map((item) => (
+          <a className="citation-card" href={item.href} target="_blank" rel="noreferrer" key={item.label}>
+            <span>{item.source}</span>
+            <strong>{item.label}</strong>
+            <small>{item.detail}</small>
+            <b>{item.doi}</b>
+          </a>
+        ))}
+      </div>
+      <div className="citation-note">
+        <FileCheck2 size={18} />
+        <div>
+          <strong>Public demo boundary</strong>
+          <span>This dashboard loads tracked synthetic smoke-test artifacts only. Real MDS-ED use requires PhysioNet credentialing and the citation chain above.</span>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -412,6 +493,8 @@ function Overview() {
         <div><span>Validation context</span><strong>These scores verify the pipeline on synthetic smoke data; they do not claim clinical performance.</strong></div>
         <a href={`${repositoryUrl}/blob/main/docs/validation_protocol.md`} target="_blank" rel="noreferrer">Read protocol <ChevronRight size={15} /></a>
       </div>
+
+      <CitationPanel />
     </div>
   );
 }
@@ -648,7 +731,13 @@ function App() {
             {tabs.map(({ id, label, icon: Icon }) => <button key={id} className={activeTab === id ? "active" : ""} onClick={() => selectTab(id)}><Icon size={15} /><span>{label}</span></button>)}
           </nav>
           <DashboardView activeTab={activeTab} />
-          <footer><span>Research demonstration only. Not a clinical device, diagnosis system, or substitute for clinical judgment.</span><a href={repositoryUrl} target="_blank" rel="noreferrer"><Github size={14} /> Source repository</a></footer>
+          <footer>
+            <span>Research demonstration only. Not a clinical device, diagnosis system, or substitute for clinical judgment.</span>
+            <div className="footer-links">
+              <a href={referencesUrl} target="_blank" rel="noreferrer">References</a>
+              <a href={repositoryUrl} target="_blank" rel="noreferrer"><Github size={14} /> Source repository</a>
+            </div>
+          </footer>
         </div>
       </main>
     </div>

@@ -140,5 +140,35 @@ reports/                  Local-only evaluation outputs ignored by Git
 
 ## Citations
 
-Use the citation guidance from the MDS-ED PhysioNet page and cite its parent projects. At minimum,
-cite MDS-ED, MIMIC-IV, MIMIC-IV-ED, MIMIC-IV-ECG, and PhysioNet.
+This repository ships synthetic demo artifacts only. When using the credentialed MDS-ED or
+MIMIC-derived resources, cite the benchmark, its parent datasets, and PhysioNet:
+
+1. Lopez Alcaraz, J. M., & Strodthoff, N. (2024).
+   [MIMIC-IV-Ext-MDS-ED: Multimodal Decision Support in the Emergency Department - a
+   Benchmark Dataset for Diagnoses and Deterioration Prediction in Emergency Medicine
+   (version 1.0.0)](https://doi.org/10.13026/p90d-vd84). PhysioNet. RRID:SCR_007345.
+2. Lopez Alcaraz, J. M., Bouma, H., & Strodthoff, N. (2024).
+   [MDS-ED: Multimodal Decision Support in the Emergency Department - a Benchmark Dataset
+   for Diagnoses and Deterioration Prediction in Emergency Medicine](https://arxiv.org/abs/2407.17856).
+   arXiv:2407.17856.
+3. Johnson, A., Bulgarelli, L., Pollard, T., Gow, B., Moody, B., Horng, S., Celi, L. A.,
+   & Mark, R. (2024). [MIMIC-IV (version 3.1)](https://doi.org/10.13026/kpb9-mt58).
+   PhysioNet. RRID:SCR_007345.
+4. Johnson, A., Bulgarelli, L., Pollard, T., Celi, L. A., Mark, R., & Horng, S. (2023).
+   [MIMIC-IV-ED (version 2.2)](https://doi.org/10.13026/5ntk-km72). PhysioNet.
+   RRID:SCR_007345.
+5. Gow, B., Pollard, T., Nathanson, L. A., Johnson, A., Moody, B., Fernandes, C.,
+   Greenbaum, N., Waks, J. W., Eslami, P., Carbonati, T., Chaudhari, A., Herbst, E.,
+   Moukheiber, D., Berkowitz, S., Mark, R., & Horng, S. (2023).
+   [MIMIC-IV-ECG: Diagnostic Electrocardiogram Matched Subset
+   (version 1.0)](https://doi.org/10.13026/4nqg-sb35). PhysioNet. RRID:SCR_007345.
+6. Johnson, A. E. W., Bulgarelli, L., Shen, L., et al. (2023).
+   [MIMIC-IV, a freely accessible electronic health record dataset](https://doi.org/10.1038/s41597-022-01899-x).
+   Scientific Data, 10, 1.
+7. Goldberger, A., Amaral, L., Glass, L., Hausdorff, J., Ivanov, P. C., Mark, R.,
+   Mietus, J. E., Moody, G. B., Peng, C. K., & Stanley, H. E. (2000).
+   PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for
+   complex physiologic signals. Circulation [Online], 101(23), e215-e220. RRID:SCR_007345.
+
+Machine-readable BibTeX entries are available in `docs/references.bib`, with a readable citation
+guide in `docs/references.md`.
