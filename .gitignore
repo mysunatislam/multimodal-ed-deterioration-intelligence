@@ -6,6 +6,8 @@ __pycache__/
 .mypy_cache/
 .venv/
 venv/
+node_modules/
+gh-pages/
 
 # Data and model artifacts. Keep credentialed healthcare data out of Git.
 data/raw/
@@ -18,4 +20,3 @@ mlruns/
 # Local notebooks and environment files.
 .env
 .ipynb_checkpoints/
-
